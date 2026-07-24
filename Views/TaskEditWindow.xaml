@@ -1,0 +1,66 @@
+<Window x:Class="WeeklyWorkReminder.Views.TaskEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Title="업무 입력" Height="510" Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="요일 선택" Style="{StaticResource SectionLabel}" Margin="0,0,0,8" />
+
+        <ItemsControl Grid.Row="1" ItemsSource="{Binding DayOptions}" Margin="0,0,0,18">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <CheckBox Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                              Style="{StaticResource DayChip}"
+                              Margin="0,0,8,8" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TextBlock Grid.Row="2" Text="시간 설정" Style="{StaticResource SectionLabel}" Margin="0,0,0,8" />
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,14">
+            <ComboBox Width="78" Padding="8,6" ItemsSource="{Binding Hours}" SelectedItem="{Binding SelectedHour, Mode=TwoWay}" />
+            <TextBlock Text=":" VerticalAlignment="Center" FontWeight="SemiBold" Margin="10,0" />
+            <ComboBox Width="78" Padding="8,6" ItemsSource="{Binding Minutes}" SelectedItem="{Binding SelectedMinute, Mode=TwoWay}" />
+        </StackPanel>
+
+        <CheckBox Grid.Row="4" Content="매주 반복 (해제 시 최초 1회만 알림)"
+                  IsChecked="{Binding IsRecurring, Mode=TwoWay}" Margin="0,0,0,18" />
+
+        <TextBlock Grid.Row="5" Text="메시지 내용" Style="{StaticResource SectionLabel}" Margin="0,0,0,8" />
+
+        <TextBox Grid.Row="6" Text="{Binding Message, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
+
+
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="취소" Width="84" Margin="0,0,8,0"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="Cancel_Click" IsCancel="True" />
+            <Button Content="저장" Width="84"
+                    Style="{StaticResource PrimaryButton}"
+                    Click="Save_Click" IsDefault="True" />
+        </StackPanel>
+    </Grid>
+</Window>
